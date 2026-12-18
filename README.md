@@ -127,7 +127,9 @@ It refuses to run elevated and never changes Windows security settings. Those st
     - **Rules**: ATT&CK mapping, coverage and hit counts. Double-click a rule to open its ATT&CK page.
     - **Reports**
     - **Health**: log states, blind rules and how to fix them, the email and task checks.
-    - **Settings**: email on/off, sender, recipient, theme.
+    - **Settings**: email on/off, sender, recipient, theme, tray icon.
+  - **Tray icon:** while the app is open, a shield in the status color sits in the notification area. Left-click it to bring the window forward; right-click for **Run scan now** and **Quit**. You can turn it off in Settings.
+  - The open window picks up scans finished by the scheduled task within a minute.
 - **Command line**, from the repo folder (`homesoc.cmd` runs the venv's Python):
 
   ```powershell

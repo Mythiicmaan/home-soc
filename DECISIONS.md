@@ -94,6 +94,12 @@ Sources: [Pillow 12.0.0 notes](https://pillow.readthedocs.io/en/latest/releaseno
 - **D19. No license file.** Choosing a license is the owner's call, and publishing one can't be taken back. Without one, the public repo is viewable but "all rights reserved". Add a `LICENSE` file before or after publishing if you want others to reuse the code.
 - **D20. Scheduled runs exit 0 unless the scan fails.** Findings are not an error. Task Scheduler's last-run result, and so hubwatch, only shows a failure when a scan actually broke. A scheduled run that finds another scan in progress also exits 0.
 
+- **D21. Tray icon (stretch).** The tray icon lives only while the app is open, and closing the window quits both.
+  - There is no hide-to-tray: a hidden window plus a second launch from the Start menu would give two instances and two icons. The scan itself never depends on the app; the scheduled task runs it.
+  - The icon is on by default and can be turned off in Settings (`[ui] tray`).
+  - If pystray fails, the app logs it and runs without a tray icon.
+  - The open window checks the database once a minute, so the hero and tray color follow the 06:00 scan without a restart.
+
 ## V1. Resolved package versions (pip, Python 3.14, Windows x64)
 
 | Package | Version | Why it is here |

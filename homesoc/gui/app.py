@@ -37,6 +37,7 @@ log = logging.getLogger(__name__)
 
 TABS = ("New findings", "History", "Rules", "Reports", "Health", "Settings")
 DEMO_HOME = "HomeSOC-demo"
+WATCH_MS = 60_000  # look for scans finished elsewhere (the scheduled task) once a minute
 
 
 def check_task() -> str:
@@ -68,7 +69,8 @@ def check_keyring(cfg: dict) -> str:
 
 
 class HomeSOCApp(ctk.CTk):
-    def __init__(self, fixtures: Path | None = None, withdrawn: bool = False):
+    def __init__(self, fixtures: Path | None = None, withdrawn: bool = False, tray: bool = False,
+                 tray_factory: Callable[..., object] | None = None):
         self.cfg = config.load_config()
         self.mode = self.cfg["ui"]["theme"]
         ctk.set_appearance_mode(self.mode)
@@ -87,7 +89,10 @@ class HomeSOCApp(ctk.CTk):
         self.snap: Snapshot | None = None
         self._trees: list[ttk.Treeview] = []
         self._poll_id: str | None = None
+        self._watch_id: str | None = None
         self._closing = False
+        self._seen_scan: tuple | None = None
+        self.tray = None
 
         self.title(APP_NAME + (" (demo: fake events)" if self.demo else ""))
         self.geometry("1200x820")
@@ -109,7 +114,22 @@ class HomeSOCApp(ctk.CTk):
         self._style_trees()
         self.refresh()
         self._poll_id = self.after(150, self._poll)
+        self._watch_id = self.after(WATCH_MS, self._watch)
         self._start_health_checks()
+        if tray:
+            self._start_tray(tray_factory)
+
+    def _start_tray(self, factory: Callable[..., object] | None) -> None:
+        try:
+            from homesoc.gui.tray import Tray
+
+            self.tray = Tray(self, factory)
+            if self.snap is not None:
+                self.tray.update(self.snap.level, self.snap.text)
+            self.tray.start()
+        except Exception:
+            log.exception("Tray icon unavailable; continuing without it")
+            self.tray = None
 
     # Layout ------------------------------------------------------------------
 
@@ -348,9 +368,14 @@ class HomeSOCApp(ctk.CTk):
         self.settings_theme = self._segmented(tab, ["Dark", "Light"], lambda v: self.set_theme(v.lower()))
         self.settings_theme.set(self.mode.title())
         self.settings_theme.grid(row=6, column=0, columnspan=2, sticky="w", padx=8)
+        self.tray_enabled = tk.BooleanVar(value=bool(self.cfg["ui"].get("tray", True)))
+        ctk.CTkSwitch(
+            tab, text="Show a tray icon in the status color while HomeSOC is open (applies next start)",
+            variable=self.tray_enabled, font=self.f_body, progress_color=T.ACCENT,
+        ).grid(row=7, column=0, columnspan=2, sticky="w", padx=8, pady=(12, 0))
 
         bar = ctk.CTkFrame(tab, fg_color="transparent")
-        bar.grid(row=7, column=0, columnspan=2, sticky="w", padx=8, pady=(22, 4))
+        bar.grid(row=8, column=0, columnspan=2, sticky="w", padx=8, pady=(22, 4))
         ctk.CTkButton(bar, text="Save settings", command=self.save_settings, font=self.f_bold, fg_color=T.ACCENT,
                       hover_color=T.ACCENT_HOVER, corner_radius=8, height=36).pack(side="left")
         self.settings_message = ctk.CTkLabel(bar, text="", font=self.f_small, text_color=T.MUTED)
@@ -396,6 +421,9 @@ class HomeSOCApp(ctk.CTk):
         with Store() as store:
             self.snap = snapshot(self.rules, store=store)
             history = store.findings(300)
+        self._seen_scan = self._scan_marker(self.snap.last_scan)
+        if self.tray is not None:
+            self.tray.update(self.snap.level, self.snap.text)
         self._render_hero(self.snap)
         self._render_findings(self.snap)
         self._render_history(history)
@@ -673,6 +701,28 @@ class HomeSOCApp(ctk.CTk):
         """Run fn on the Tk thread (safe to call from any thread, e.g. the tray icon)."""
         self.events.put(("call", fn))
 
+    @staticmethod
+    def _scan_marker(scan) -> tuple | None:
+        return None if scan is None else (scan.id, scan.finished_at)
+
+    def _watch(self) -> None:
+        """Pick up scans that finished outside this window, e.g. the 06:00 task."""
+        try:
+            if not self.scanning:
+                with Store() as store:
+                    marker = self._scan_marker(store.last_scan())
+                if marker != self._seen_scan:
+                    self.refresh()
+        except Exception:
+            log.exception("Background refresh failed")
+        if not self._closing:
+            self._watch_id = self.after(WATCH_MS, self._watch)
+
+    def show_window(self) -> None:
+        self.deiconify()
+        self.lift()
+        self.focus_force()
+
     def baseline_finding(self, finding_id: int) -> None:
         with Store() as store:
             store.add_to_baseline(finding_id, utcnow())
@@ -706,6 +756,7 @@ class HomeSOCApp(ctk.CTk):
                 self.settings_message.configure(text=f"{label} doesn't look like an email address.", text_color=T.STATUS["action"])
                 return
         self.cfg["email"].update(enabled=bool(self.email_enabled.get()), sender=sender, recipient=recipient)
+        self.cfg["ui"]["tray"] = bool(self.tray_enabled.get())
         config.save_config(self.cfg)
         self.settings_message.configure(text="Saved.", text_color=T.STATUS["clear"])
         self._render_health_checks()
@@ -735,9 +786,13 @@ class HomeSOCApp(ctk.CTk):
 
     def close(self) -> None:
         self._closing = True
-        if self._poll_id is not None:
+        if self.tray is not None:
+            self.tray.stop()
+        for after_id in (self._poll_id, self._watch_id):
+            if after_id is None:
+                continue
             try:
-                self.after_cancel(self._poll_id)
+                self.after_cancel(after_id)
             except tk.TclError:
                 pass
         # CustomTkinter's own after() callbacks are left alone: cancelling them
@@ -755,6 +810,7 @@ def run_app(fixtures: Path | None = None) -> int:
     if fixtures is not None:
         _use_demo_home()
     paths.ensure_dirs()
-    app = HomeSOCApp(fixtures=fixtures)
+    tray = bool(config.load_config()["ui"].get("tray", True))
+    app = HomeSOCApp(fixtures=fixtures, tray=tray)
     app.mainloop()
     return 0

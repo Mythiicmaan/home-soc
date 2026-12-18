@@ -15,7 +15,7 @@ Each milestone is done when its acceptance criteria pass under `pytest`. It is c
 - [x] M5 desktop app
 - [x] M6 install and uninstall
 - [x] M7 README and screenshots
-- [ ] Stretch: tray icon
+- [x] Stretch: tray icon
 
 ## M0. Preflight and plan
 - [x] Every flagged fact web-checked; findings and design changes are in DECISIONS.md.

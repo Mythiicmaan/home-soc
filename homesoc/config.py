@@ -22,6 +22,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     },
     "ui": {
         "theme": "dark",
+        "tray": True,
     },
 }
 
@@ -47,6 +48,8 @@ def load_config(path: Path | None = None) -> dict[str, dict[str, Any]]:
     cfg = _merge(DEFAULTS, loaded)
     if cfg["ui"].get("theme") not in THEMES:
         cfg["ui"]["theme"] = "dark"
+    if not isinstance(cfg["ui"].get("tray"), bool):
+        cfg["ui"]["tray"] = True
     return cfg
 
 
