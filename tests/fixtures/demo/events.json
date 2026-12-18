@@ -1,0 +1,21 @@
+[
+  {"Log": "System", "Id": 7036, "RecordId": 90001, "TimeCreated": "now-5h", "Provider": "Service Control Manager", "Data": {"param1": "Windows Update", "param2": "running"}},
+  {"Log": "System", "Id": 7045, "RecordId": 90002, "TimeCreated": "now-3h12m", "Provider": "Service Control Manager",
+   "Data": {"ServiceName": "ContosoUpdate", "ImagePath": "\"C:\\Program Files\\Contoso\\update.exe\" -svc", "ServiceType": "user mode service", "StartType": "auto start", "AccountName": "LocalSystem"}},
+  {"Log": "Microsoft-Windows-TaskScheduler/Operational", "Id": 106, "RecordId": 91001, "TimeCreated": "now-2h40m", "Provider": "Microsoft-Windows-TaskScheduler",
+   "Data": {"TaskName": "\\Contoso\\NightlySync", "UserContext": "DESKTOP-DEMO\\alex"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92001, "TimeCreated": "now-50m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92002, "TimeCreated": "now-49m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92003, "TimeCreated": "now-48m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92004, "TimeCreated": "now-47m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92005, "TimeCreated": "now-46m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92006, "TimeCreated": "now-45m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92007, "TimeCreated": "now-44m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92008, "TimeCreated": "now-43m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92009, "TimeCreated": "now-42m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92010, "TimeCreated": "now-41m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92011, "TimeCreated": "now-40m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Security", "Id": 4625, "RecordId": 92012, "TimeCreated": "now-39m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+  {"Log": "Microsoft-Windows-Windows Defender/Operational", "Id": 1116, "RecordId": 93001, "TimeCreated": "now-25m", "Provider": "Microsoft-Windows-Windows Defender",
+   "Data": {"Threat Name": "Trojan:Win32/FakeDemo.A", "Severity Name": "Severe", "Path": "file:_C:\\ProgramData\\Contoso\\invoice.pdf.exe", "Process Name": "C:\\Windows\\explorer.exe"}}
+]

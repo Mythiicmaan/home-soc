@@ -1,0 +1,4 @@
+[
+  {"Log": "System", "Id": 7036, "RecordId": 95001, "TimeCreated": "now-2h", "Provider": "Service Control Manager", "Data": {"param1": "Windows Update", "param2": "stopped"}},
+  {"Log": "Security", "Id": 4720, "RecordId": 95002, "TimeCreated": "now-1h", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "never-seen", "TargetDomainName": "DESKTOP-DEMO"}}
+]

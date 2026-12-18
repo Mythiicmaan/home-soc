@@ -1,0 +1,5 @@
+[
+  {"Log": "System", "Id": 7036, "RecordId": 96001, "TimeCreated": "now-4h", "Provider": "Service Control Manager", "Data": {"param1": "Print Spooler", "param2": "running"}},
+  {"Log": "Microsoft-Windows-TaskScheduler/Operational", "Id": 140, "RecordId": 96002, "TimeCreated": "now-3h", "Provider": "Microsoft-Windows-TaskScheduler", "Data": {"TaskName": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan"}},
+  {"Log": "Security", "Id": 4624, "RecordId": 96003, "TimeCreated": "now-2h", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "alex", "LogonType": "2"}}
+]

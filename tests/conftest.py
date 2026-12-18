@@ -18,7 +18,10 @@ def isolated_home(tmp_path, monkeypatch):
     home = tmp_path / "homesoc-home"
     home.mkdir()
     monkeypatch.setenv("HOMESOC_HOME", str(home))
-    return home
+    yield home
+    from homesoc.applog import close_logging
+
+    close_logging()
 
 
 @pytest.fixture

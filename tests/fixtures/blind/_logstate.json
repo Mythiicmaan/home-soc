@@ -1,0 +1,4 @@
+{
+  "Security": {"state": "unreadable", "error": "Attempted to perform an unauthorized operation."},
+  "Microsoft-Windows-TaskScheduler/Operational": "disabled"
+}
