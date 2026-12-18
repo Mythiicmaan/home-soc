@@ -10,6 +10,7 @@ Judgment calls made while building HomeSOC, and what the preflight research foun
 - **Found:** CustomTkinter's latest release is 5.2.2 (January 2024). It is pure Python (a `py3-none-any` wheel), so there is no 3.14 wheel problem. The project is quiet upstream, but it is the well-known option.
 - **Found:** Tkinter ships with the python.org Windows installer (the "tcl/tk and IDLE" option, on by default).
 - **Design:** Pin Pillow at 12 or later. A test imports `tkinter`, `customtkinter` and `PIL`, so a Python without Tk fails loudly instead of at first launch. See V1 for what pip resolved.
+- **Update at build time:** pip found CustomTkinter **6.0.0**, newer than what the search showed. Its widget API matches 5.x for everything HomeSOC uses, so it is pinned (see V1).
 
 ### F2. Event Log Readers and the Security log
 
@@ -78,3 +79,34 @@ Sources: [Pillow 12.0.0 notes](https://pillow.readthedocs.io/en/latest/releaseno
 - **D10. Commit trailer.** Commit messages end with the standard `Co-Authored-By: ... <noreply@anthropic.com>` trailer. That is a public bot address, not personal data.
 - **D11. Application log.** No MVP rule reads the Application log, but its status is still checked so the Health tab can show it (the spec lists it under the collector).
 - **D12. Displayed paths.** Paths shown in the app and reports use `%LOCALAPPDATA%`, `%TEMP%` or `%USERPROFILE%` instead of the real folder. This keeps the username out of screenshots and pasted reports.
+- **D13. Demo mode.** `--fixtures` without `HOMESOC_HOME` sends all data to `%TEMP%\HomeSOC-demo`, and the app shows a "DEMO · fake events" badge.
+  - Fake findings can never end up in the real history or baseline.
+  - A demo scan never sends email.
+- **D14. The installer refuses an elevated window.** An elevated run would create the venv, task and shortcuts as the admin token, and the task would not match "runs as you, never elevated". The admin steps stay manual (HUMAN-STEPS).
+- **D15. At-logon trigger fallback.** Some Windows setups refuse an at-logon trigger from a standard user. In that case `install.ps1` warns and registers the daily 06:00 trigger alone. "Start the task when a run was missed" still catches up after the PC was off at 06:00.
+- **D16. No package install of HomeSOC itself.** The task and shortcuts run `pythonw -m homesoc` with the repo as the working folder, so the venv holds only the pinned third-party packages. `homesoc.cmd` does the same for the command line. Moving the repo means re-running `install.ps1`.
+- **D17. Screenshots.** `python -m homesoc.gui.screenshots` builds the app on a temporary `HOMESOC_HOME`, runs a fixture scan, and saves the window area of each tab.
+  - Input to the window is disabled during capture, so a stray click can't change the demo.
+  - A blank capture (locked screen) is an error rather than a black image.
+  - A second run uses the "blind" fixtures (Security unreadable, Task Scheduler log off) to show the coverage view.
+- **D18. Status labels in the app.** The Health tab names the HUMAN-STEPS section to follow for each blind log; the hero note adds the short why ("join Event Log Readers, then sign out and back in").
+
+- **D19. No license file.** Choosing a license is the owner's call, and publishing one can't be taken back. Without one, the public repo is viewable but "all rights reserved". Add a `LICENSE` file before or after publishing if you want others to reuse the code.
+- **D20. Scheduled runs exit 0 unless the scan fails.** Findings are not an error. Task Scheduler's last-run result, and so hubwatch, only shows a failure when a scan actually broke. A scheduled run that finds another scan in progress also exits 0.
+
+## V1. Resolved package versions (pip, Python 3.14, Windows x64)
+
+| Package | Version | Why it is here |
+|---|---|---|
+| customtkinter | 6.0.0 | Modern-looking Tk widgets for the desktop app |
+| darkdetect | 0.8.0 | CustomTkinter dependency (reads the Windows theme) |
+| packaging | 26.4 | CustomTkinter dependency |
+| pillow | 13.0.0 | Draws the shield icon; screenshots |
+| PyYAML | 6.0.5 | Reads the detection rules |
+| keyring | 25.7.0 | Reads the SMTP password from Windows Credential Manager |
+| jaraco.classes 3.4.0, jaraco.context 6.1.2, jaraco.functools 4.6.0, more-itertools 11.2.1, pywin32-ctypes 0.2.3 | | keyring dependencies |
+| pystray | 0.19.5 | Tray icon (stretch) |
+| six | 1.17.0 | pystray dependency |
+| pytest | 9.2.0 | Tests (dev only, with iniconfig 2.3.1, pluggy 1.7.0, Pygments 2.21.0, colorama 0.4.6) |
+
+Every package installed from a wheel; none needed a compiler.

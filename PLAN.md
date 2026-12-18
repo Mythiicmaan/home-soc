@@ -5,6 +5,18 @@ Each milestone is done when its acceptance criteria pass under `pytest`. It is c
 - Never run anything elevated, `install.ps1` or `schtasks`.
 - Tests write only to temp folders.
 
+## Progress
+
+- [x] M0 preflight and plan
+- [x] M1 skeleton
+- [x] M2 rules and collector
+- [x] M3 storage, scan engine, CLI
+- [x] M4 email
+- [x] M5 desktop app
+- [x] M6 install and uninstall
+- [x] M7 README and screenshots
+- [ ] Stretch: tray icon
+
 ## M0. Preflight and plan
 - [x] Every flagged fact web-checked; findings and design changes are in DECISIONS.md.
 - [x] PLAN.md (this file).

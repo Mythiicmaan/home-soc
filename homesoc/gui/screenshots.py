@@ -1,10 +1,10 @@
 """Capture README screenshots from a demo run with fake events.
 
-    python -m homesoc.gui.screenshots [--out docs/screenshots] [--fixtures tests/fixtures/demo]
+    python -m homesoc.gui.screenshots [--out docs/screenshots] [--set all|demo|coverage]
 
 Uses a fresh temp data folder (never the real one), runs a fixture scan,
-and grabs only the app window's client area for each tab. Review every image
-before committing it.
+checks the status it shows, and grabs only the app window for each tab.
+Review every image before committing it.
 """
 
 from __future__ import annotations
@@ -12,6 +12,8 @@ from __future__ import annotations
 import argparse
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -60,7 +62,7 @@ def _grab(app, path: Path, attempts: int = 3) -> None:
     raise CaptureError(f"Screen capture for {path.name} was blank. Is the screen locked or asleep?")
 
 
-def capture(out_dir: Path, fixtures: Path, shots=SHOTS) -> list[Path]:
+def capture(out_dir: Path, fixtures: Path, shots=SHOTS, expect: str | None = None) -> list[Path]:
     home = Path(tempfile.mkdtemp(prefix="homesoc-shots-"))
     previous = os.environ.get(paths.ENV_HOME)
     os.environ[paths.ENV_HOME] = str(home)
@@ -84,6 +86,10 @@ def capture(out_dir: Path, fixtures: Path, shots=SHOTS) -> list[Path]:
         while app.scanning and time.monotonic() < deadline:
             app.update()
             time.sleep(0.03)
+        if app.scanning:
+            raise CaptureError("The demo scan did not finish within 60 seconds.")
+        if expect is not None and app.status_text != expect:
+            raise CaptureError(f"Expected the status {expect!r} but the app shows {app.status_text!r}.")
         for name, theme, tab in shots:
             if app.mode != theme:
                 app.set_theme(theme)
@@ -103,17 +109,28 @@ def capture(out_dir: Path, fixtures: Path, shots=SHOTS) -> list[Path]:
     return written
 
 
-def main() -> int:
+FIXTURES = paths.repo_root() / "tests" / "fixtures"
+SETS = {
+    # name: (fixture folder, shots, status the app must show before capturing)
+    "demo": (FIXTURES / "demo", SHOTS, "Action needed"),
+    "coverage": (FIXTURES / "blind", COVERAGE_SHOTS, "All clear · 2 of 6 rules active"),
+}
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=str(paths.repo_root() / "docs" / "screenshots"))
-    parser.add_argument("--fixtures", default=str(paths.repo_root() / "tests" / "fixtures" / "demo"))
-    parser.add_argument("--blind-fixtures", default=str(paths.repo_root() / "tests" / "fixtures" / "blind"),
-                        help="a second demo where Windows hides some logs, to show coverage")
-    args = parser.parse_args()
-    out = Path(args.out)
-    for path in capture(out, Path(args.fixtures)):
-        print(f"wrote {path}")
-    for path in capture(out, Path(args.blind_fixtures), shots=COVERAGE_SHOTS):
+    parser.add_argument("--set", choices=["all", *SETS], default="all",
+                        help="demo: four fake findings; coverage: Windows hides some logs")
+    args = parser.parse_args(argv)
+    if args.set == "all":
+        # One process per set: a fresh Tk interpreter each time keeps the captures independent.
+        for name in SETS:
+            subprocess.run([sys.executable, "-m", "homesoc.gui.screenshots", "--out", args.out, "--set", name],
+                           check=True, timeout=300)
+        return 0
+    fixtures, shots, expect = SETS[args.set]
+    for path in capture(Path(args.out), fixtures, shots=shots, expect=expect):
         print(f"wrote {path}")
     return 0
 

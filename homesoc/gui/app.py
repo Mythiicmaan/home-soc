@@ -178,10 +178,12 @@ class HomeSOCApp(ctk.CTk):
             value.pack(anchor="w", padx=12, pady=(0, 8))
             self.stat_values[key] = value
 
+        self.note_frame = ctk.CTkFrame(card, fg_color=T.WARN_BG, corner_radius=8)
         self.note_label = ctk.CTkLabel(
-            card, text="", font=self.f_body, text_color=T.WARN_TEXT, fg_color=T.WARN_BG,
-            corner_radius=8, anchor="w", justify="left", wraplength=820,
+            self.note_frame, text="", font=self.f_body, text_color=T.WARN_TEXT, fg_color="transparent",
+            anchor="w", justify="left", wraplength=800,
         )
+        self.note_label.pack(anchor="w", fill="x", padx=12, pady=6)
         card.grid_rowconfigure(3, minsize=16)
 
         actions = ctk.CTkFrame(card, fg_color="transparent")
@@ -443,10 +445,10 @@ class HomeSOCApp(ctk.CTk):
         if last is not None and last.error:
             notes.append(f"Last scan had a problem: {last.error}")
         if notes:
-            self.note_label.configure(text="  " + "\n  ".join(notes) + "  ")
-            self.note_label.grid(row=2, column=1, sticky="ew", padx=20, pady=(12, 0))
+            self.note_label.configure(text="\n".join(notes))
+            self.note_frame.grid(row=2, column=1, sticky="ew", padx=20, pady=(12, 0))
         else:
-            self.note_label.grid_forget()
+            self.note_frame.grid_forget()
 
     def _render_findings(self, snap: Snapshot) -> None:
         for child in self.findings_frame.winfo_children():
