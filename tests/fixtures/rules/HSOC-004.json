@@ -1,0 +1,19 @@
+{
+  "rule": "HSOC-004",
+  "hits": [
+    {"name": "local account created", "events": [
+      {"Log": "Security", "Id": 4720, "RecordId": 4001, "TimeCreated": "now-5h", "Provider": "Microsoft-Windows-Security-Auditing",
+       "Data": {"TargetUserName": "support$", "TargetDomainName": "DESKTOP-DEMO", "TargetSid": "S-1-5-21-1000-1000-1000-1005", "SubjectUserName": "alex"}}
+    ]}
+  ],
+  "misses": [
+    {"name": "account enabled, not created", "events": [
+      {"Log": "Security", "Id": 4722, "RecordId": 4002, "TimeCreated": "now-5h", "Provider": "Microsoft-Windows-Security-Auditing",
+       "Data": {"TargetUserName": "support$", "TargetDomainName": "DESKTOP-DEMO"}}
+    ]},
+    {"name": "wrong provider", "events": [
+      {"Log": "Security", "Id": 4720, "RecordId": 4003, "TimeCreated": "now-5h", "Provider": "Some-Other-Provider",
+       "Data": {"TargetUserName": "support$"}}
+    ]}
+  ]
+}

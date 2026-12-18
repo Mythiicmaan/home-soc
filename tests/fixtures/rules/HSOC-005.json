@@ -1,0 +1,23 @@
+{
+  "rule": "HSOC-005",
+  "hits": [
+    {"name": "Security log cleared (1102)", "events": [
+      {"Log": "Security", "Id": 1102, "RecordId": 5001, "TimeCreated": "now-4h", "Provider": "Microsoft-Windows-Eventlog",
+       "Data": {"SubjectUserName": "alex", "SubjectDomainName": "DESKTOP-DEMO"}}
+    ]},
+    {"name": "System log cleared (104)", "events": [
+      {"Log": "System", "Id": 104, "RecordId": 5002, "TimeCreated": "now-4h", "Provider": "Microsoft-Windows-Eventlog",
+       "Data": {"SubjectUserName": "alex", "SubjectDomainName": "DESKTOP-DEMO", "Channel": "Application"}}
+    ]}
+  ],
+  "misses": [
+    {"name": "event 104 from an unrelated provider", "events": [
+      {"Log": "System", "Id": 104, "RecordId": 5003, "TimeCreated": "now-4h", "Provider": "Microsoft-Windows-Kernel-Power",
+       "Data": {"Reason": "1"}}
+    ]},
+    {"name": "1102 in the wrong log", "events": [
+      {"Log": "System", "Id": 1102, "RecordId": 5004, "TimeCreated": "now-4h", "Provider": "Microsoft-Windows-Eventlog",
+       "Data": {"SubjectUserName": "alex"}}
+    ]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "rule": "HSOC-002",
+  "hits": [
+    {"name": "task registered", "events": [
+      {"Log": "Microsoft-Windows-TaskScheduler/Operational", "Id": 106, "RecordId": 2001, "TimeCreated": "now-2h", "Provider": "Microsoft-Windows-TaskScheduler",
+       "Data": {"TaskName": "\\Contoso\\NightlySync", "UserContext": "DESKTOP-DEMO\\alex"}}
+    ]}
+  ],
+  "misses": [
+    {"name": "task updated, not registered", "events": [
+      {"Log": "Microsoft-Windows-TaskScheduler/Operational", "Id": 140, "RecordId": 2002, "TimeCreated": "now-2h", "Provider": "Microsoft-Windows-TaskScheduler",
+       "Data": {"TaskName": "\\Contoso\\NightlySync", "UserName": "DESKTOP-DEMO\\alex"}}
+    ]},
+    {"name": "wrong provider", "events": [
+      {"Log": "Microsoft-Windows-TaskScheduler/Operational", "Id": 106, "RecordId": 2003, "TimeCreated": "now-2h", "Provider": "Not-TaskScheduler",
+       "Data": {"TaskName": "\\Contoso\\NightlySync"}}
+    ]}
+  ]
+}

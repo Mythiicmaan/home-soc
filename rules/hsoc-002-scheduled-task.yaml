@@ -1,0 +1,18 @@
+id: HSOC-002
+title: Scheduled task registered
+description: >
+  A scheduled task was created or registered. Malware uses scheduled tasks to
+  survive reboots. Updaters register tasks too, so baseline the ones you know.
+  Needs the Task Scheduler Operational log, which Windows turns off by default
+  (see HUMAN-STEPS).
+attack:
+  technique: T1053.005
+  name: "Scheduled Task/Job: Scheduled Task"
+  tactic: Persistence
+severity: low
+sources:
+  - log: Microsoft-Windows-TaskScheduler/Operational
+    provider: Microsoft-Windows-TaskScheduler
+    event_ids: [106]
+fingerprint: [TaskName]
+key_fields: [TaskName, UserContext]

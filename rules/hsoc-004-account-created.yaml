@@ -1,0 +1,17 @@
+id: HSOC-004
+title: Local user account created
+description: >
+  A new local user account was created. On a single-user home PC this should
+  almost never happen unless you did it yourself. Needs read access to the
+  Security log (see HUMAN-STEPS).
+attack:
+  technique: T1136.001
+  name: "Create Account: Local Account"
+  tactic: Persistence
+severity: high
+sources:
+  - log: Security
+    provider: Microsoft-Windows-Security-Auditing
+    event_ids: [4720]
+fingerprint: [TargetDomainName, TargetUserName]
+key_fields: [TargetUserName, TargetDomainName, SubjectUserName]

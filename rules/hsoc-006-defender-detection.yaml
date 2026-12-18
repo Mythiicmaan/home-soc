@@ -1,0 +1,16 @@
+id: HSOC-006
+title: Microsoft Defender detected malware
+description: >
+  Microsoft Defender Antivirus detected malware or unwanted software. Check
+  that Defender removed or quarantined it, and where it came from.
+attack:
+  technique: T1204.002
+  name: "User Execution: Malicious File"
+  tactic: Execution
+severity: high
+sources:
+  - log: Microsoft-Windows-Windows Defender/Operational
+    provider: Microsoft-Windows-Windows Defender
+    event_ids: [1116]
+fingerprint: [Threat Name, Path]
+key_fields: [Threat Name, Severity Name, Path, Process Name]

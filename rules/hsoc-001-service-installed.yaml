@@ -1,0 +1,17 @@
+id: HSOC-001
+title: New service installed
+description: >
+  A new Windows service was installed. Attackers install services to run code
+  at every boot, often as SYSTEM. Drivers and software updates install
+  services too, so add the ones you recognize to the baseline.
+attack:
+  technique: T1543.003
+  name: "Create or Modify System Process: Windows Service"
+  tactic: Persistence
+severity: medium
+sources:
+  - log: System
+    provider: Service Control Manager
+    event_ids: [7045]
+fingerprint: [ServiceName, ImagePath]
+key_fields: [ServiceName, ImagePath, AccountName, StartType]

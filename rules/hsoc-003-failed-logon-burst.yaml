@@ -1,0 +1,21 @@
+id: HSOC-003
+title: Burst of failed sign-ins
+description: >
+  Many failed sign-ins for the same account from the same place in a short
+  time, which looks like password guessing. One or two typos never trigger
+  it. Needs read access to the Security log (see HUMAN-STEPS).
+attack:
+  technique: T1110.001
+  name: "Brute Force: Password Guessing"
+  tactic: Credential Access
+severity: medium
+sources:
+  - log: Security
+    provider: Microsoft-Windows-Security-Auditing
+    event_ids: [4625]
+threshold:
+  count: 10
+  window: 10m
+  group_by: [TargetUserName, IpAddress]
+fingerprint: [TargetUserName, IpAddress]
+key_fields: [TargetUserName, IpAddress, LogonType, WorkstationName]

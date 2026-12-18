@@ -1,0 +1,19 @@
+{
+  "rule": "HSOC-006",
+  "hits": [
+    {"name": "malware detected", "events": [
+      {"Log": "Microsoft-Windows-Windows Defender/Operational", "Id": 1116, "RecordId": 6001, "TimeCreated": "now-1h", "Provider": "Microsoft-Windows-Windows Defender",
+       "Data": {"Threat Name": "Trojan:Win32/FakeDemo.A", "Severity Name": "Severe", "Path": "file:_C:\\ProgramData\\Contoso\\invoice.pdf.exe", "Process Name": "C:\\Windows\\explorer.exe"}}
+    ]}
+  ],
+  "misses": [
+    {"name": "action taken (1117), not the detection", "events": [
+      {"Log": "Microsoft-Windows-Windows Defender/Operational", "Id": 1117, "RecordId": 6002, "TimeCreated": "now-1h", "Provider": "Microsoft-Windows-Windows Defender",
+       "Data": {"Threat Name": "Trojan:Win32/FakeDemo.A", "Action Name": "Quarantine"}}
+    ]},
+    {"name": "wrong provider", "events": [
+      {"Log": "Microsoft-Windows-Windows Defender/Operational", "Id": 1116, "RecordId": 6003, "TimeCreated": "now-1h", "Provider": "Something-Else",
+       "Data": {"Threat Name": "Trojan:Win32/FakeDemo.A"}}
+    ]}
+  ]
+}

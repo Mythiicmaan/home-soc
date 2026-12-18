@@ -1,0 +1,23 @@
+{
+  "rule": "HSOC-001",
+  "hits": [
+    {"name": "new service", "events": [
+      {"Log": "System", "Id": 7045, "RecordId": 1001, "TimeCreated": "now-3h", "Provider": "Service Control Manager",
+       "Data": {"ServiceName": "ContosoUpdate", "ImagePath": "\"C:\\Program Files\\Contoso\\update.exe\" -svc", "ServiceType": "user mode service", "StartType": "auto start", "AccountName": "LocalSystem"}}
+    ]}
+  ],
+  "misses": [
+    {"name": "wrong provider", "events": [
+      {"Log": "System", "Id": 7045, "RecordId": 1002, "TimeCreated": "now-3h", "Provider": "Some Other Provider",
+       "Data": {"ServiceName": "ContosoUpdate", "ImagePath": "C:\\Program Files\\Contoso\\update.exe"}}
+    ]},
+    {"name": "service state change, not install", "events": [
+      {"Log": "System", "Id": 7036, "RecordId": 1003, "TimeCreated": "now-3h", "Provider": "Service Control Manager",
+       "Data": {"param1": "Print Spooler", "param2": "running"}}
+    ]},
+    {"name": "right id, wrong log", "events": [
+      {"Log": "Application", "Id": 7045, "RecordId": 1004, "TimeCreated": "now-3h", "Provider": "Service Control Manager",
+       "Data": {"ServiceName": "ContosoUpdate", "ImagePath": "C:\\Program Files\\Contoso\\update.exe"}}
+    ]}
+  ]
+}

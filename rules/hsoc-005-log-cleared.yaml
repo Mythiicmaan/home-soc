@@ -1,0 +1,20 @@
+id: HSOC-005
+title: Event log cleared
+description: >
+  An event log was cleared. Attackers clear logs to hide what they did.
+  Event 1102 covers the Security log (needs Security read access); event 104
+  in the System log covers every other log.
+attack:
+  technique: T1070.001
+  name: "Indicator Removal: Clear Windows Event Logs"
+  tactic: Defense Evasion
+severity: high
+sources:
+  - log: Security
+    provider: Microsoft-Windows-Eventlog
+    event_ids: [1102]
+  - log: System
+    provider: Microsoft-Windows-Eventlog
+    event_ids: [104]
+fingerprint: [_log, Channel, SubjectUserName]
+key_fields: [Channel, SubjectUserName, SubjectDomainName]

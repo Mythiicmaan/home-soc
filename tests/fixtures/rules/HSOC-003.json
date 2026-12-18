@@ -1,0 +1,54 @@
+{
+  "rule": "HSOC-003",
+  "hits": [
+    {"name": "10 failures in 9 minutes (just above threshold)", "events": [
+      {"Log": "Security", "Id": 4625, "RecordId": 3001, "TimeCreated": "now-60m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3002, "TimeCreated": "now-59m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3003, "TimeCreated": "now-58m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3004, "TimeCreated": "now-57m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3005, "TimeCreated": "now-56m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3006, "TimeCreated": "now-55m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3007, "TimeCreated": "now-54m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3008, "TimeCreated": "now-53m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3009, "TimeCreated": "now-52m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3010, "TimeCreated": "now-51m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45", "LogonType": "3", "WorkstationName": "-"}}
+    ]}
+  ],
+  "misses": [
+    {"name": "9 failures in 8 minutes (just below threshold)", "events": [
+      {"Log": "Security", "Id": 4625, "RecordId": 3101, "TimeCreated": "now-60m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3102, "TimeCreated": "now-59m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3103, "TimeCreated": "now-58m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3104, "TimeCreated": "now-57m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3105, "TimeCreated": "now-56m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3106, "TimeCreated": "now-55m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3107, "TimeCreated": "now-54m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3108, "TimeCreated": "now-53m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3109, "TimeCreated": "now-52m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}}
+    ]},
+    {"name": "10 failures but spread over 10m01s", "events": [
+      {"Log": "Security", "Id": 4625, "RecordId": 3201, "TimeCreated": "now-30m1s", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3202, "TimeCreated": "now-29m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3203, "TimeCreated": "now-28m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3204, "TimeCreated": "now-27m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3205, "TimeCreated": "now-26m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3206, "TimeCreated": "now-25m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3207, "TimeCreated": "now-24m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3208, "TimeCreated": "now-23m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3209, "TimeCreated": "now-22m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3210, "TimeCreated": "now-20m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}}
+    ]},
+    {"name": "10 failures in 9 minutes but split across two source addresses", "events": [
+      {"Log": "Security", "Id": 4625, "RecordId": 3301, "TimeCreated": "now-60m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3302, "TimeCreated": "now-59m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "198.51.100.7"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3303, "TimeCreated": "now-58m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3304, "TimeCreated": "now-57m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "198.51.100.7"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3305, "TimeCreated": "now-56m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3306, "TimeCreated": "now-55m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "198.51.100.7"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3307, "TimeCreated": "now-54m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3308, "TimeCreated": "now-53m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "198.51.100.7"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3309, "TimeCreated": "now-52m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "203.0.113.45"}},
+      {"Log": "Security", "Id": 4625, "RecordId": 3310, "TimeCreated": "now-51m", "Provider": "Microsoft-Windows-Security-Auditing", "Data": {"TargetUserName": "admin", "IpAddress": "198.51.100.7"}}
+    ]}
+  ]
+}
