@@ -1,0 +1,28 @@
+[project]
+name = "homesoc"
+version = "1.0.0"
+description = "A Windows desktop app and daily background job that triages this PC's event logs with YAML detection rules mapped to MITRE ATT&CK."
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+authors = [{ name = "Mythiicmaan" }]
+
+[project.scripts]
+homesoc = "homesoc.cli:main"
+
+[project.gui-scripts]
+homesoc-gui = "homesoc.cli:gui_main"
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["homesoc", "homesoc.gui"]
+
+[tool.setuptools.package-data]
+homesoc = ["collect.ps1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
