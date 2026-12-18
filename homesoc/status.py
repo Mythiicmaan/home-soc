@@ -18,7 +18,7 @@ ACTIVE, PARTIAL, BLIND = "active", "partial", "blind"
 COVERAGE_LABELS = {ACTIVE: "Active", PARTIAL: "Partial", BLIND: "Blind"}
 
 # What fixes a log HomeSOC can't read. Titles match the HUMAN-STEPS headings in README.md.
-STEP_SECURITY = 'HUMAN-STEPS "Let HomeSOC read the Security log" (Event Log Readers, then sign out and back in)'
+STEP_SECURITY = 'HUMAN-STEPS "Let HomeSOC read the Security log"'
 STEP_TASKS = 'HUMAN-STEPS "Turn on the Task Scheduler log"'
 
 

@@ -83,7 +83,8 @@ def security_note(logs: dict[str, tuple[str, str, int]]) -> str:
             if state == "unreadable":
                 return (
                     "The Security log is not readable by your account, so failed sign-in bursts, "
-                    f"new accounts and Security-log clearing can't be seen. Fix: {STEP_SECURITY}."
+                    f"new accounts and Security-log clearing can't be seen. Fix: {STEP_SECURITY} "
+                    "(join Event Log Readers, then sign out and back in)."
                 )
             return f"The Security log could not be read ({state}). See README Troubleshooting."
     return ""

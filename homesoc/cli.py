@@ -161,12 +161,24 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _use_demo_home_for_fixtures(args: argparse.Namespace) -> None:
+    """Fake events never go into the real data folder (and so never trigger real email)."""
+    import os
+    import tempfile
+
+    if getattr(args, "fixtures", None) and not os.environ.get(paths.ENV_HOME):
+        os.environ[paths.ENV_HOME] = str(Path(tempfile.gettempdir()) / "HomeSOC-demo")
+        _out(f"Demo mode: using {paths.display_path(paths.data_dir())} for data, not your real HomeSOC folder.")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    from homesoc.applog import setup_logging
+    _use_demo_home_for_fixtures(args)
+    if args.command != "icon":  # the icon needs no data folder
+        from homesoc.applog import setup_logging
 
-    setup_logging(verbose=args.verbose)
+        setup_logging(verbose=args.verbose)
     return int(args.func(args) or 0)
 
 
