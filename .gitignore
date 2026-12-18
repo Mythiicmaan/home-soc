@@ -1,0 +1,27 @@
+# Runtime data (lives in %LOCALAPPDATA%\HomeSOC, never in the repo)
+data/
+logs/
+*.db
+*.db-journal
+reports/
+exports/
+config/
+config.toml
+.env
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Personal / local files
+personal/
+*.local.*
+PROMPT.md
+.claude/
+.claude/settings.local.json
