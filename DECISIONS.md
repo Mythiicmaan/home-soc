@@ -17,7 +17,9 @@ Judgment calls made while building HomeSOC, and what the preflight research foun
 - **Found:** The standard non-admin route is membership in the built-in **Event Log Readers** group (SID `S-1-5-32-573`). On Windows 10, the Security channel's default access list grants that SID read access (`(A;;0x1;;;S-1-5-32-573)`), but this comes from user-reported output, not a Microsoft table. One Microsoft Q&A thread reports membership not being enough on a managed (GPO) machine.
 - **Found:** Group membership is read at sign-in, so the user must **sign out and back in** after being added.
 - **Found:** An admin account doesn't help here. The app runs unelevated, and UAC filters the Administrators group out of that token. Event Log Readers is not filtered.
-- **Design:** The app never assumes access. Every scan records each log as readable, unreadable or disabled, and rules that depend on an unreadable log show as Blind or Partial. HUMAN-STEPS gives the command, the sign-out, how to check it in the app, and a troubleshooting step (`wevtutil gl Security` should list `S-1-5-32-573`).
+- **Design:** The app never assumes access. Every scan records each log as readable, unreadable or disabled, and rules that depend on an unreadable log show as Blind or Partial. HUMAN-STEPS gives the command, the sign-out, how to check it, and a troubleshooting step (`wevtutil gl Security`, run as admin, should list `S-1-5-32-573`).
+- **Seen on the first live run (Windows 10 Pro 22H2):** membership lets the account read Security **events**, but not the log's **settings**. `Get-WinEvent` looks up the settings first, so `-LogName` and `-FilterXml` both failed with "unauthorized operation", and `wevtutil gl Security` said "Access is denied". `EventLogReader` read the same log fine.
+- **Fix:** `collect.ps1` now reads events with `EventLogReader`. A refused settings lookup no longer marks a log unreadable; only a refused read does. Limit: if a log's settings are refused, HomeSOC can't tell whether that log is disabled.
 
 ### F3. auditpol and Process Creation (4688) on Windows 10 Pro
 
@@ -36,7 +38,8 @@ Judgment calls made while building HomeSOC, and what the preflight research foun
   - The app can see whether the channel is enabled, so its coverage report is honest. It could not verify an audit policy, because `auditpol /get` needs elevation.
   - 4698 remains a documented future option.
 - **Found:** Defender **1116** means "malware detected" and **1117** means "action taken". Both are in `Microsoft-Windows-Windows Defender/Operational`. The rule uses 1116, as specified.
-- **Not settled:** Whether a standard user can read the Defender channel. The app checks at runtime (the rule shows Blind if the channel is unreadable). Event Log Readers is the likely fix, and HUMAN-STEPS says how to check.
+- **Not settled at preflight:** Whether a standard user can read the Defender channel. The app checks at runtime (the rule shows Blind if the channel is unreadable). Event Log Readers is the likely fix, and HUMAN-STEPS says how to check.
+- **Seen on the first live run (Windows 10 Pro 22H2):** the Defender channel was readable without Event Log Readers. The first scheduled scan reported 3 of 5 logs readable: Security unreadable and the Task Scheduler log disabled, as expected.
 - **Found:** Since Windows 10 1809, **Logon** is audited for success and failure by default, so 4625 is written. The default for **User Account Management** (4720) was not confirmed. HUMAN-STEPS includes an `auditpol /get` check and the `/set` command in case it shows "No Auditing".
 - **Found:** 1102 (Security log cleared) is always written. 104 (another log cleared) is in System, from provider `Microsoft-Windows-Eventlog`. Rules also match on provider, because event IDs are only unique per provider.
 

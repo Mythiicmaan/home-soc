@@ -17,7 +17,7 @@
 **Stack**
 - Python 3.14
 - CustomTkinter desktop app
-- PowerShell `Get-WinEvent` collector (read-only)
+- PowerShell collector using `Get-WinEvent` and `EventLogReader` (read-only)
 - PyYAML rules
 - SQLite
 - Windows Task Scheduler
@@ -70,7 +70,7 @@ Task Scheduler "HomeSOC Scan"          Desktop app ("Run scan now")
         v                                        v
   homesoc scan --scheduled  ----------->  scan engine (one at a time: file lock)
                                                |
-     collect.ps1 (Get-WinEvent, read-only) <---+---> rules/*.yaml
+     collect.ps1 (read-only) <-----------------+---> rules/*.yaml
                                                |
      dedupe (log, EventRecordID) -> detect -> baseline -> SQLite + Markdown report
                                                |
@@ -220,7 +220,7 @@ Run the last one only if you turned that auditing on yourself in HUMAN-STEPS ste
 | Symptom | Cause and fix |
 |---|---|
 | "2 of 6 rules active", Security shows **unreadable** | Your account can't read the Security log. Do HUMAN-STEPS step 3, then **sign out and back in**. Group membership only applies at sign-in. |
-| Still unreadable after step 3 | In a normal PowerShell, `whoami /groups` should list `BUILTIN\Event Log Readers`. If it does, run `wevtutil gl Security` and look for `S-1-5-32-573` in `channelAccess`. A work-managed PC may block this with Group Policy. |
+| Still unreadable after step 3 | In a normal PowerShell, `whoami /groups` should list `BUILTIN\Event Log Readers`. If it does, run `wevtutil gl Security` in an **admin** PowerShell and look for `S-1-5-32-573` in `channelAccess`. In a normal window that command says "Access is denied" even when HomeSOC can read the log. A work-managed PC may block access with Group Policy. |
 | HSOC-002 **Blind**, Task Scheduler log **disabled** | Do HUMAN-STEPS step 4. Only tasks registered after that are recorded. |
 | Defender log **unreadable** | The same Event Log Readers membership (step 3) usually fixes it. |
 | HSOC-004 is Active but never fires | Account-management auditing may be off. Check with HUMAN-STEPS step 5. |
@@ -265,7 +265,7 @@ If HomeSOC ever says "Action needed", Hayabusa is a good next tool for the deepe
 
 ```
 homesoc/            Python package (python -m homesoc)
-  collect.ps1       read-only Get-WinEvent collector
+  collect.ps1       read-only event log collector
   gui/              CustomTkinter app, theme, screenshot tool
 rules/              the six detection rules (YAML)
 tests/              pytest suite; tests/fixtures holds fake events only
@@ -322,6 +322,12 @@ HomeSOC uses the shared Credential Manager entry with service name **`homeapps-s
 ### 3. Let HomeSOC read the Security log
 
 - **Why:** the Security log holds failed sign-ins (4625), new accounts (4720) and log clearing (1102). Windows only lets administrators and members of **Event Log Readers** read it. HomeSOC runs as you, never elevated, so your account needs that group.
+- [ ] First, in a **normal** PowerShell, pause the scan task. Otherwise signing back in starts a scan before the baseline in step 6, and that scan's findings stay open and may send an email. Step 6 turns the task back on.
+
+  ```powershell
+  Disable-ScheduledTask -TaskName "HomeSOC Scan"
+  ```
+
 - [ ] In an **admin** PowerShell, run:
 
   ```powershell
@@ -332,8 +338,13 @@ HomeSOC uses the shared Credential Manager entry with service name **`homeapps-s
 - [ ] **Sign out and back in.** Required: group membership is read at sign-in.
 - [ ] **Verify:**
   - In a normal PowerShell, `whoami /groups` lists `BUILTIN\Event Log Readers`.
-  - In HomeSOC, click **Run scan now**. The **Rules** tab shows HSOC-003 and HSOC-004 as **Active**, and HSOC-005 as **Active** (it was Partial).
-  - **Health** shows Security as `readable`.
+  - In the same window, this shows one event's ID and time instead of an error. `Get-WinEvent -LogName Security` can fail here even when access works, so don't use it as the check.
+
+    ```powershell
+    try { (New-Object System.Diagnostics.Eventing.Reader.EventLogReader('Security')).ReadEvent() | Format-List LogName, Id, TimeCreated } catch { $_.Exception.Message }
+    ```
+
+  - Don't click **Run scan now** yet: step 6 baselines first. After step 6, the **Rules** tab shows HSOC-003, HSOC-004 and HSOC-005 as **Active**, and **Health** shows Security as `readable`.
 - **Undo:** in an admin PowerShell, run the command below, then sign out and back in:
 
   ```powershell
@@ -356,7 +367,7 @@ HomeSOC uses the shared Credential Manager entry with service name **`homeapps-s
 - **Sign-out:** not needed.
 - [ ] **Verify:**
   - `wevtutil gl Microsoft-Windows-TaskScheduler/Operational` shows `enabled: true`.
-  - In HomeSOC, **Run scan now** → the **Rules** tab shows HSOC-002 as **Active**.
+  - After step 6, the **Rules** tab shows HSOC-002 as **Active**.
   - Only tasks registered from now on are recorded.
 - **Undo:** in an admin PowerShell, run:
 
@@ -398,6 +409,11 @@ HomeSOC uses the shared Credential Manager entry with service name **`homeapps-s
 
   It scans the last 7 days and marks everything it finds as known-good, such as the services and tasks you already have, so the first daily scan isn't noisy. It sends no email. It prints how many items it added.
 - [ ] **Verify:** the app shows **All clear · 6 of 6 rules active**. If it shows fewer, recheck steps 3 and 4.
+- [ ] Turn the scan task back on (paused in step 3):
+
+  ```powershell
+  Enable-ScheduledTask -TaskName "HomeSOC Scan"
+  ```
 - **Undo:** baseline entries are stored in `%LOCALAPPDATA%\HomeSOC\homesoc.db`. To start over, run `uninstall.ps1` (without `-KeepData`), then `install.ps1`.
 
 ### 7. First live scan and an end-to-end test

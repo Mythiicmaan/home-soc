@@ -1,4 +1,4 @@
-"""Static checks of install.ps1 / uninstall.ps1 / homesoc.cmd.
+"""Static checks of install.ps1 / uninstall.ps1 / homesoc.cmd / collect.ps1.
 
 The build never runs these scripts (they touch Task Scheduler and shortcuts),
 so these tests read them as text: structure, required settings, and the
@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from homesoc import TASK_NAME
+from homesoc.collectors import SCRIPT as COLLECT
 from homesoc.paths import repo_root
 
 ROOT = repo_root()
@@ -89,7 +90,7 @@ def assert_balanced(code: str) -> None:
     assert not stack, f"unclosed {stack[-1][0]!r} from line {stack[-1][1]}"
 
 
-@pytest.mark.parametrize("script", [INSTALL, UNINSTALL], ids=["install", "uninstall"])
+@pytest.mark.parametrize("script", [INSTALL, UNINSTALL, COLLECT], ids=["install", "uninstall", "collect"])
 def test_script_is_ascii_and_balanced(script: Path):
     raw = script.read_bytes()
     raw.decode("ascii")  # Windows PowerShell 5.1 reads BOM-less files as ANSI

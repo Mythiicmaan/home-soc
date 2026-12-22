@@ -126,7 +126,7 @@ def powershell_exe() -> str:
 
 
 class PowerShellCollector:
-    """Runs collect.ps1 with Get-WinEvent. Tests replace `runner`."""
+    """Runs collect.ps1. Tests replace `runner`."""
 
     name = "live"
 

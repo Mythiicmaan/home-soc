@@ -7,6 +7,7 @@ PC's live event logs. A fake runner stands in for subprocess.run.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from datetime import timedelta
 from types import SimpleNamespace
@@ -117,3 +118,16 @@ def test_collector_script_is_read_only():
     for forbidden in ("clear-eventlog", "wevtutil", "remove-", "set-", "limit-eventlog", "invoke-expression"):
         assert forbidden not in text
     assert "get-winevent" in text
+
+
+def test_collector_script_reads_events_without_the_settings_lookup():
+    # Event Log Readers may read Security events but not that log's settings.
+    # Get-WinEvent needs the settings, so it must not be what reads events.
+    text = SCRIPT.read_text(encoding="utf-8")
+    code = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+    assert re.findall(r"Get-WinEvent\s+(\S+)", code) == ["-ListLog"]
+    assert "Eventing.Reader.EventLogReader($query)" in code
+    # a refused settings lookup alone must not mark the log unreadable
+    assert "if ($state -eq 'unreadable') {" in code
+    assert "$settingsDenied = $true" in code
+    assert "($ids.Count -gt 0 -or $settingsDenied)" in code
