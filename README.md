@@ -408,7 +408,8 @@ HomeSOC uses the shared Credential Manager entry with service name **`homeapps-s
   ```
 
   It scans the last 7 days and marks everything it finds as known-good, such as the services and tasks you already have, so the first daily scan isn't noisy. It sends no email. It prints how many items it added.
-- [ ] **Verify:** the app shows **All clear · 6 of 6 rules active**. If it shows fewer, recheck steps 3 and 4.
+- [ ] **Verify:** the app shows a plain **All clear**, and **Rules active** says **6 of 6**. The status line only adds a count, like "2 of 6 rules active", when a rule can't fully see its logs. In that case, recheck steps 3 and 4.
+- [ ] Open the **History** tab and check that you recognize each item marked "matched baseline". From now on, HomeSOC stays quiet about those.
 - [ ] Turn the scan task back on (paused in step 3):
 
   ```powershell
