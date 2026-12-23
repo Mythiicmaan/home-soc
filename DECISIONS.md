@@ -94,7 +94,7 @@ Sources: [Pillow 12.0.0 notes](https://pillow.readthedocs.io/en/latest/releaseno
   - A second run uses the "blind" fixtures (Security unreadable, Task Scheduler log off) to show the coverage view.
 - **D18. Status labels in the app.** The Health tab names the HUMAN-STEPS section to follow for each blind log; the hero note adds the short why ("join Event Log Readers, then sign out and back in").
 
-- **D19. No license file.** Choosing a license is the owner's call, and publishing one can't be taken back. Without one, the public repo is viewable but "all rights reserved". Add a `LICENSE` file before or after publishing if you want others to reuse the code.
+- **D19. MIT license.** The build left the license out, because choosing one is the owner's call. The owner chose MIT before publishing.
 - **D20. Scheduled runs exit 0 unless the scan fails.** Findings are not an error. Task Scheduler's last-run result, and so hubwatch, only shows a failure when a scan actually broke. A scheduled run that finds another scan in progress also exits 0.
 
 - **D21. Tray icon (stretch).** The tray icon lives only while the app is open, and closing the window quits both.

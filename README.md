@@ -274,7 +274,12 @@ docs/screenshots/   README images (fake events)
 install.ps1         per-user install (-WhatIf)
 uninstall.ps1       per-user uninstall (-WhatIf, -KeepData)
 homesoc.cmd         command-line wrapper
+LICENSE             MIT
 ```
+
+## License
+
+[MIT](LICENSE)
 
 ## HUMAN-STEPS
 
